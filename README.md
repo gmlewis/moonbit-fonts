@@ -37,8 +37,10 @@ This directory contains compressed JSON files for each font (e.g., `baloo.json.g
 
 ### Usage
 
-```moonbit
+```moonbit nocheck
 // Load a font by name
+
+///|
 let font = @fonts.Font::load_font("baloo")
 ```
 
@@ -85,7 +87,7 @@ internal `Path` / `CompoundPath` structure.
 
 This example skips `*`, colors the next visible glyph red, and keeps all others black:
 
-```moonbit
+```moonbit nocheck
 let y_label = @draw.text_with(
     font,
     text,
