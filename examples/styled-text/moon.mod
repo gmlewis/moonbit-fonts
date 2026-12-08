@@ -1,10 +1,10 @@
 name = "examples/styled-text"
 
-version = "0.1.8"
+version = "0.1.9"
 
 import {
   "gmlewis/fonts@0.21.0",
-  "gmlewis/fonts-b@0.20.0",
+  "gmlewis/fonts-b@0.21.0",
 }
 
 readme = "README.md"
