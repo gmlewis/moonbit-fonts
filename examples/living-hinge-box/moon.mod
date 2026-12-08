@@ -3,7 +3,7 @@ name = "gmlewis/living-hinge-box"
 version = "0.1.5"
 
 import {
-  "gmlewis/fonts@0.20.0",
+  "gmlewis/fonts@0.21.0",
   "gmlewis/fonts-a@0.20.0",
 }
 

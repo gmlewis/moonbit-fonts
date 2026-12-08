@@ -38,8 +38,7 @@ test "rgba/edge-cases" {
 
 ///|
 test "rgba/out-of-range" {
-  let c1 = @draw.rgba(-1.0, 2.0, 1.5, -0.5) // values outside normal 0-1 range
-  inspect(c1, content="{r: -1, g: 2, b: 1.5, a: -0.5}")
+  inspect(@draw.rgba(-1.0, 2.0, 1.5, -0.5), content="{r: 0, g: 1, b: 1, a: 0}")
 }
 
 ///|
@@ -60,8 +59,11 @@ test "rgba/boundaries" {
 }
 
 ///|
-test "panic rgba/invalid_values" {
-  inspect(@draw.rgba(-0.1, -0.1, -0.1, -0.1), content="")
+test "rgba/clamps_invalid_values" {
+  inspect(
+    @draw.rgba(-0.1, -0.1, -0.1, -0.1),
+    content="{r: 0, g: 0, b: 0, a: 0}",
+  )
 }
 
 ///|
@@ -85,8 +87,11 @@ test "Color::from_hsva/boundary_values" {
 }
 
 ///|
-test "panic Color::from_hsva/invalid_hue" {
-  inspect(@draw.Color::from_hsva(-0.1, 0.5, 0.5, 0.5), content="")
+test "Color::from_hsva/clamps_invalid_hue" {
+  inspect(
+    @draw.Color::from_hsva(-0.1, 0.5, 0.5, 0.5),
+    content="{r: 0.5, g: 0.25, b: 0.25, a: 0.5}",
+  )
 }
 
 ///|

@@ -60,16 +60,16 @@ test "Stroke::Stroke::new/boundary" {
 
 ///|
 test "Stroke::Stroke::new 3" {
-  let color = @draw.rgba(-1, 2, -3, 4) // Invalid color values
+  let color = @draw.rgba(-1, 2, -3, 4)
   let new_color = @draw.Stroke::new(color~)
   inspect(
     new_color,
-    content="{color: {r: -1, g: 2, b: -3, a: 4}, width: 0.1, alignment: Centered, cap: Butt, join: Miter, miter_limit: 4}",
+    content="{color: {r: 0, g: 1, b: 0, a: 1}, width: 0.1, alignment: Centered, cap: Butt, join: Miter, miter_limit: 4}",
   )
   inspect(
     new_color.to_json().stringify(),
     content=(
-      #|{"color":{"r":-1,"g":2,"b":-3,"a":4},"width":0.1,"alignment":"Centered","cap":"Butt","join":"Miter","miter_limit":4}
+      #|{"color":{"r":0,"g":1,"b":0,"a":1},"width":0.1,"alignment":"Centered","cap":"Butt","join":"Miter","miter_limit":4}
     ),
   )
 }

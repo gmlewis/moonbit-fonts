@@ -77,34 +77,42 @@ pub fn Color::transparent() -> Color {
 }
 
 ///|
-/// `rgba` is a convenience function.
+/// `rgba` is a convenience function. Components outside `[0.0, 1.0]` are
+/// clamped.
 pub fn rgba(r : Double, g : Double, b : Double, a : Double) -> Color {
-  { r, g, b, a, }
+  {
+    r: clamp(r, 0.0, 1.0),
+    g: clamp(g, 0.0, 1.0),
+    b: clamp(b, 0.0, 1.0),
+    a: clamp(a, 0.0, 1.0),
+  }
 }
 
 ///|
-/// `Color::from_hsva` creates a color by converting HSVA space to RGBA.
+/// `Color::from_hsva` creates a color by converting HSVA space to RGBA. Inputs
+/// outside `[0.0, 1.0]` are clamped.
 pub fn Color::from_hsva(
   hue : Double,
   saturation : Double,
   value : Double,
   alpha : Double,
 ) -> Color {
-  let h = hue * 6
-  let s = saturation
-  let v = value
+  let h = clamp(hue, 0.0, 1.0) * 6
+  let s = clamp(saturation, 0.0, 1.0)
+  let v = clamp(value, 0.0, 1.0)
+  let alpha_clamped = clamp(alpha, 0.0, 1.0)
   let quad = @math.floor(h) // % 6  // compiler workaround
   let frac = h - @math.floor(h)
   let a = v * (1.0 - s)
   let b = v * (1.0 - s * frac)
   let c = v * (1.0 - s * (1.0 - frac))
   match quad {
-    0 => return rgba(v, c, a, alpha)
-    1 => return rgba(b, v, a, alpha)
-    2 => return rgba(a, v, c, alpha)
-    3 => return rgba(a, b, v, alpha)
-    4 => return rgba(c, a, v, alpha)
-    _ => return rgba(v, a, b, alpha)
+    0 => return rgba(v, c, a, alpha_clamped)
+    1 => return rgba(b, v, a, alpha_clamped)
+    2 => return rgba(a, v, c, alpha_clamped)
+    3 => return rgba(a, b, v, alpha_clamped)
+    4 => return rgba(c, a, v, alpha_clamped)
+    _ => return rgba(v, a, b, alpha_clamped)
   }
 }
 
@@ -335,14 +343,10 @@ pub fn Color::to_css_hex_string(self : Color) -> String {
 }
 
 ///|
-fn[T : Compare] clamp(v : T, min : T, max : T) -> T {
-  if v < min {
-    min
-  } else if v > max {
-    max
-  } else {
-    v
-  }
+/// `clamp` limits `v` to `[lower, upper]`. For floating-point values, `NaN`
+/// maps to `lower`.
+fn[T : Compare] clamp(v : T, lower : T, upper : T) -> T {
+  @cmp.minimum(@cmp.maximum(v, lower), upper)
 }
 
 ///|
