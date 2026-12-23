@@ -1,6 +1,6 @@
 name = "gmlewis/fonts"
 
-version = "0.21.0"
+version = "0.21.1"
 
 import {
   "moonbitlang/regexp@0.3.6",

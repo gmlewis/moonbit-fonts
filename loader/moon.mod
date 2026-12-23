@@ -1,11 +1,11 @@
 name = "gmlewis/fonts/loader"
 
-version = "0.21.0"
+version = "0.21.1"
 
 import {
   "gmlewis/base64@0.16.16",
   "gmlewis/flate@0.37.1",
-  "gmlewis/fonts@0.21.0",
+  "gmlewis/fonts@0.21.1",
   "gmlewis/gzip@0.35.1",
   "gmlewis/io@0.23.23",
   "moonbitlang/async@0.22.1",

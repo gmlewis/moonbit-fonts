@@ -3,7 +3,7 @@ name = "examples/layout-gallery"
 version = "0.1.6"
 
 import {
-  "gmlewis/fonts@0.21.0",
+  "gmlewis/fonts@0.21.1",
   "gmlewis/fonts-a@0.21.0",
 }
 
