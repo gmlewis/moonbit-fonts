@@ -3,13 +3,13 @@ name = "gmlewis/fonts/tests"
 version = "0.21.0"
 
 import {
-  "gmlewis/base64@0.16.15",
-  "gmlewis/flate@0.37.0",
+  "gmlewis/base64@0.16.16",
+  "gmlewis/flate@0.37.1",
   "gmlewis/fonts@0.21.0",
   "gmlewis/fonts-a@0.21.0",
   "gmlewis/fonts/loader@0.21.0",
-  "gmlewis/gzip@0.35.0",
-  "gmlewis/io@0.23.22",
+  "gmlewis/gzip@0.35.1",
+  "gmlewis/io@0.23.23",
   "moonbitlang/async@0.22.1",
   "moonbitlang/regexp@0.3.6",
 }
