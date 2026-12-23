@@ -6,7 +6,7 @@ import {
   "gmlewis/base64@0.16.16",
   "gmlewis/flate@0.37.1",
   "gmlewis/fonts@0.21.1",
-  "gmlewis/fonts-a@0.21.0",
+  "gmlewis/fonts-a@0.21.1",
   "gmlewis/fonts/loader@0.21.1",
   "gmlewis/gzip@0.35.1",
   "gmlewis/io@0.23.23",

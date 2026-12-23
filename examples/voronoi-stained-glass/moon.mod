@@ -1,10 +1,10 @@
 name = "gmlewis/voronoi-stained-glass"
 
-version = "0.1.9"
+version = "0.1.10"
 
 import {
   "gmlewis/fonts@0.21.1",
-  "gmlewis/fonts-b@0.21.0",
+  "gmlewis/fonts-b@0.21.1",
 }
 
 readme = "README.md"
